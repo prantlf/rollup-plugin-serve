@@ -3,13 +3,14 @@
 ## [3.2.0](https://github.com/prantlf/rollup-plugin-serve/compare/v3.1.0...v3.2.0) (2026-01-03)
 
 <<<<<<< HEAD
+
 ### Features
 
-* Add option autoPort for changing ports until a free one is found ([84d07ca](https://github.com/prantlf/rollup-plugin-serve/commit/84d07ca888581db987480f5f674b3966ba841263))
+- Add option autoPort for changing ports until a free one is found ([84d07ca](https://github.com/prantlf/rollup-plugin-serve/commit/84d07ca888581db987480f5f674b3966ba841263))
 
 ### Bug Fixes
 
-* Fix external modules ([0e77844](https://github.com/prantlf/rollup-plugin-serve/commit/0e77844205233f0828a83a7e6de758b8faf4f376))
+- Fix external modules ([0e77844](https://github.com/prantlf/rollup-plugin-serve/commit/0e77844205233f0828a83a7e6de758b8faf4f376))
 
 ## [3.1.0](https://github.com/prantlf/rollup-plugin-serve/compare/v3.0.1...v3.1.0) (2026-01-03)
 
@@ -18,9 +19,13 @@
 - Add major features from webpack-dev-server ([abe02a0](https://github.com/prantlf/rollup-plugin-serve/commit/abe02a0c68ae29d00dbb5f2ff7e7e07a60c66f5a))
 
 ## 3.0.1 (2026-01-01)
+
 ||||||| 9571820
+
 ## [3.0.1] - 2026-01-01
+
 =======
+
 ## [Unreleased]
 
 ## [3.0.2] - 2026-12-14
@@ -34,7 +39,8 @@
 - Harden resolved paths to stay inside `contentBase` (including Windows path traversal via encoded backslashes)
 
 ## [3.0.1] - 2026-01-01
->>>>>>> upstream/master
+
+> > > > > > > upstream/master
 
 ### Fixed
 

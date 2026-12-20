@@ -13,12 +13,11 @@
   "scripts": {
     "build": "rollup -c",
     "dev": "rollup -cw",
-    "fix": "prettier --write .",
-    "lint": "biome lint",
-    "prepare": "npm run fix && npm run build",
-    "test:unit": "node --test test/serve.test.js",
-    "test:manual": "cd test && rollup -cw || cd ..",
-    "test": "npm run lint && npm run test:unit && npm run test:manual"
+    "lint": "oxlint",
+    "fix": "oxlint --fix",
+    "format": "oxfmt",
+    "test": "node --test test/serve.test.js",
+    "test:manual": "cd test && rollup -cw || cd .."
   },
   "keywords": [
     "rollup",
@@ -46,20 +45,20 @@
   ],
   "type": "module",
   "dependencies": {
-    "compression": "^1.8.1",
+    "compression": "^1.8.2",
     "connect-history-api-fallback": "^2.0.0",
-    "express": "^5.2.1",
-    "http-proxy-middleware": "^3.0.5",
+    "express": "^5.3.0",
+    "http-proxy-middleware": "^4.2.2",
     "killable": "^1.0.1",
     "mime": "^4",
     "opener": "1",
-    "serve-index": "^1.9.1"
+    "serve-index": "^1.9.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.3.11",
-    "@types/node": "^25.0.3",
-    "prettier": "^3",
-    "rollup": "4"
+    "@types/node": "^26.6.12",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "rollup": "5"
   },
   "prettier": {
     "singleQuote": true,

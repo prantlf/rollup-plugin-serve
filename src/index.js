@@ -7,7 +7,6 @@ import standardTypesImport from 'mime/types/standard.js'
 import otherTypesImport from 'mime/types/other.js'
 
 import opener from 'opener'
-import { isInsideContentBase, isRejectedUrlPath } from './path-security.js'
 
 import express from 'express'
 import killable from 'killable'
