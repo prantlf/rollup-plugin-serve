@@ -1,19 +1,16 @@
-import { createServer as createHttpsServer } from 'node:https'
 import { createServer } from 'node:http'
+import { createServer as createHttpsServer } from 'node:https'
 import { resolve } from 'node:path'
-import { Mime } from 'mime/lite'
-
-import standardTypesImport from 'mime/types/standard.js'
-import otherTypesImport from 'mime/types/other.js'
-
-import opener from 'opener'
-
-import express from 'express'
-import killable from 'killable'
 import compress from 'compression'
-import serveIndex from 'serve-index'
 import historyApiFallback from 'connect-history-api-fallback'
+import express from 'express'
 import { createProxyMiddleware } from 'http-proxy-middleware'
+import killable from 'killable'
+import { Mime } from 'mime/lite'
+import otherTypesImport from 'mime/types/other.js'
+import standardTypesImport from 'mime/types/standard.js'
+import opener from 'opener'
+import serveIndex from 'serve-index'
 
 let server
 let app
@@ -31,7 +28,9 @@ function serve(options = { contentBase: '' }) {
   if (Array.isArray(options) || typeof options === 'string') {
     options = { contentBase: options }
   }
-  options.contentBase = Array.isArray(options.contentBase) ? options.contentBase : [options.contentBase || '']
+  options.contentBase = Array.isArray(options.contentBase)
+    ? options.contentBase
+    : [options.contentBase || '']
   if (options.contentBasePublicPath == null) {
     options.contentBasePublicPath = '/'
   }
@@ -95,7 +94,7 @@ function serve(options = { contentBase: '' }) {
       if (Object.hasOwn(options.proxy, 'target')) {
         options.proxy = [options.proxy]
       } else {
-        options.proxy = Object.keys(options.proxy).map((context) => {
+        options.proxy = Object.keys(options.proxy).map(context => {
           let proxyOptions
           // For backwards compatibility reasons.
           const correctedContext = context.replace(/^\*$/, '**').replace(/\/\*$/, '')
@@ -117,7 +116,7 @@ function serve(options = { contentBase: '' }) {
       }
     }
 
-    const getProxyMiddleware = (proxyConfig) => {
+    const getProxyMiddleware = proxyConfig => {
       const context = proxyConfig.context || proxyConfig.path
 
       // It is possible to use the `bypass` method without a `target`.
@@ -142,10 +141,13 @@ function serve(options = { contentBase: '' }) {
      *   }
      * ]
      */
-    options.proxy.forEach((proxyConfigOrCallback) => {
+    options.proxy.forEach(proxyConfigOrCallback => {
       let proxyMiddleware
 
-      let proxyConfig = typeof proxyConfigOrCallback === 'function' ? proxyConfigOrCallback() : proxyConfigOrCallback
+      let proxyConfig =
+        typeof proxyConfigOrCallback === 'function'
+          ? proxyConfigOrCallback()
+          : proxyConfigOrCallback
 
       proxyMiddleware = getProxyMiddleware(proxyConfig)
 
@@ -208,7 +210,7 @@ function serve(options = { contentBase: '' }) {
   }
 
   if (options.serveIndex) {
-    const getHandler = (item) =>
+    const getHandler = item =>
       function indexHandler(req, res, next) {
         // serve-index doesn't fallthrough non-get/head request to next middleware
         if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -241,14 +243,16 @@ function serve(options = { contentBase: '' }) {
     return `${options.https ? 'https' : 'http'}://${options.host}:${port}`
   }
 
-  server.on('error', (e) => {
+  server.on('error', e => {
     if (e.code === 'EADDRINUSE') {
       if (options.autoPort) {
         console.error(`${getUrl()} is in use, change to another port.`)
         ++port
         startByPort()
       } else {
-        console.error(`${getUrl()} is in use, either stop the other server or use a different port.`)
+        console.error(
+          `${getUrl()} is in use, either stop the other server or use a different port.`
+        )
         process.exit()
       }
     } else {
@@ -265,7 +269,7 @@ function serve(options = { contentBase: '' }) {
         first = false
 
         if (options.verbose !== false) {
-          options.contentBase.forEach((base) => {
+          options.contentBase.forEach(base => {
             console.log(`${green(getUrl())} -> ${resolve(base)}`)
           })
         }
@@ -288,7 +292,7 @@ function green(text) {
 
 function closeServerOnTermination() {
   const terminationSignals = ['SIGINT', 'SIGTERM', 'SIGQUIT', 'SIGHUP']
-  terminationSignals.forEach((signal) => {
+  terminationSignals.forEach(signal => {
     process.on(signal, () => {
       if (server) {
         server.kill()

@@ -1,8 +1,8 @@
-import { Plugin } from 'rollup'
 import { IncomingHttpHeaders, OutgoingHttpHeaders, Server } from 'http'
 import { ServerOptions } from 'https'
-import { TypeMap } from 'mime'
 import { Application } from 'express'
+import { TypeMap } from 'mime'
+import { Plugin } from 'rollup'
 
 export interface RollupServeOptions {
   /**

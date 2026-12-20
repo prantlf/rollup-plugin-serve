@@ -1,11 +1,11 @@
-import { describe, it, before, after } from 'node:test'
 import assert from 'node:assert/strict'
-import { get } from 'node:http'
 import { mkdtemp, writeFile, mkdir, rm } from 'node:fs/promises'
+import { get } from 'node:http'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
 // import { join, win32, resolve, dirname } from 'node:path'
 import { join } from 'node:path'
-import { tmpdir } from 'node:os'
-import { createRequire } from 'node:module'
+import { describe, it, before, after } from 'node:test'
 // import { isInsideContentBase, isRejectedUrlPath } from '../src/path-security.js'
 
 const require = createRequire(import.meta.url)
@@ -20,9 +20,9 @@ before(async () => {
 
 function request(port, path, host = 'localhost') {
   return new Promise((resolvePromise, reject) => {
-    get({ hostname: host, port, path, method: 'GET' }, (res) => {
+    get({ hostname: host, port, path, method: 'GET' }, res => {
       const chunks = []
-      res.on('data', (c) => chunks.push(c))
+      res.on('data', c => chunks.push(c))
       res.on('end', () => {
         resolvePromise({
           statusCode: res.statusCode,
@@ -35,7 +35,7 @@ function request(port, path, host = 'localhost') {
 }
 
 function startServer(serveFn, options) {
-  return new Promise((resolvePromise) => {
+  return new Promise(resolvePromise => {
     const plugin = serveFn({
       verbose: false,
       ...options,
@@ -79,7 +79,7 @@ function runSuite(label, getServe) {
       httpServer = started.server
     })
 
-    after((done) => {
+    after(done => {
       httpServer.close(done)
     })
 
@@ -171,7 +171,7 @@ describe('default host', () => {
 
   after(async () => {
     if (httpServer) {
-      await new Promise((done) => httpServer.close(done))
+      await new Promise(done => httpServer.close(done))
     }
     await rm(tempDir, { recursive: true, force: true })
   })

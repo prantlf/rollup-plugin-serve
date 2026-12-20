@@ -7,7 +7,7 @@ const testOnListening = () => {
     console.error(msg)
     throw new Error(msg)
   }, timeout * 1000)
-  return (server) => {
+  return server => {
     clearTimeout(timer)
     console.log('onListening works', server.address())
   }
