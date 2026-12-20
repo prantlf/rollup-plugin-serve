@@ -1,6 +1,6 @@
 {
   "name": "@prantlf/rollup-plugin-serve",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Rollup plugin to serve the bundle and other files in the project directory.",
   "keywords": [
     "dev-server",

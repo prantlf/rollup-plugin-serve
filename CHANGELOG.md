@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.3.0](https://github.com/prantlf/rollup-plugin-serve/compare/v3.2.0...v3.3.0) (2026-12-20)
+
+### Features
+
+* Upgrade dependencies ([2fde28f](https://github.com/prantlf/rollup-plugin-serve/commit/2fde28f5ea3362967f65d9ce6ce23ef172d2f697))
+
+### Bug Fixes
+
+* keep resolved file paths inside contentBase (#107) ([f2b24da](https://github.com/prantlf/rollup-plugin-serve/commit/f2b24dafcf6c0e7a667581b2c0f6d08d911335cf))
+
 ## [3.2.0](https://github.com/prantlf/rollup-plugin-serve/compare/v3.1.0...v3.2.0) (2026-01-03)
 
 <<<<<<< HEAD
