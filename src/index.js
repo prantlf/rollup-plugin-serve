@@ -3,10 +3,11 @@ import { createServer } from 'node:http'
 import { resolve } from 'node:path'
 import { Mime } from 'mime/lite'
 
-import standardTypes from 'mime/types/standard.js'
-import otherTypes from 'mime/types/other.js'
+import standardTypesImport from 'mime/types/standard.js'
+import otherTypesImport from 'mime/types/other.js'
 
 import opener from 'opener'
+import { isInsideContentBase, isRejectedUrlPath } from './path-security.js'
 
 import express from 'express'
 import killable from 'killable'
@@ -18,18 +19,29 @@ import { createProxyMiddleware } from 'http-proxy-middleware'
 let server
 let app
 
+function moduleDefault(module) {
+  return module && typeof module === 'object' && 'default' in module ? module.default : module
+}
+
 /**
  * Serve your rolled up bundle like webpack-dev-server
  * @param {import('..').RollupServeOptions} options
  */
 function serve(options = { contentBase: '' }) {
-  const mime = new Mime(standardTypes, otherTypes)
+  const mime = new Mime(moduleDefault(standardTypesImport), moduleDefault(otherTypesImport))
   if (Array.isArray(options) || typeof options === 'string') {
     options = { contentBase: options }
   }
   options.contentBase = Array.isArray(options.contentBase) ? options.contentBase : [options.contentBase || '']
-  options.contentBasePublicPath = options.contentBasePublicPath || '/'
-  options.port = options.port || 10001
+  if (options.contentBasePublicPath == null) {
+    options.contentBasePublicPath = '/'
+  }
+  if (options.port == null) {
+    options.port = 10001
+  }
+  if (options.host == null) {
+    options.host = 'localhost'
+  }
   options.headers = options.headers || {}
   options.https = options.https || false
   options.openPage = options.openPage || ''
@@ -227,10 +239,9 @@ function serve(options = { contentBase: '' }) {
 
   // Assemble url for error and info messages
   const getUrl = () => {
-    return `${options.https ? 'https' : 'http'}://${options.host || 'localhost'}:${port}`
+    return `${options.https ? 'https' : 'http'}://${options.host}:${port}`
   }
 
-  // Handle common server errors
   server.on('error', (e) => {
     if (e.code === 'EADDRINUSE') {
       if (options.autoPort) {
@@ -254,14 +265,12 @@ function serve(options = { contentBase: '' }) {
       if (first) {
         first = false
 
-        // Log which url to visit
         if (options.verbose !== false) {
           options.contentBase.forEach((base) => {
             console.log(`${green(getUrl())} -> ${resolve(base)}`)
           })
         }
 
-        // Open browser
         if (options.open) {
           if (/https?:\/\/.+/.test(options.openPage)) {
             opener(options.openPage)

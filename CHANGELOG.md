@@ -2,6 +2,7 @@
 
 ## [3.2.0](https://github.com/prantlf/rollup-plugin-serve/compare/v3.1.0...v3.2.0) (2026-01-03)
 
+<<<<<<< HEAD
 ### Features
 
 * Add option autoPort for changing ports until a free one is found ([84d07ca](https://github.com/prantlf/rollup-plugin-serve/commit/84d07ca888581db987480f5f674b3966ba841263))
@@ -17,6 +18,23 @@
 - Add major features from webpack-dev-server ([abe02a0](https://github.com/prantlf/rollup-plugin-serve/commit/abe02a0c68ae29d00dbb5f2ff7e7e07a60c66f5a))
 
 ## 3.0.1 (2026-01-01)
+||||||| 9571820
+## [3.0.1] - 2026-01-01
+=======
+## [Unreleased]
+
+## [3.0.2] - 2026-12-14
+
+### Fixed
+
+- Fix bundled CJS/ESM startup with mime v4 type definitions
+- Default server host to `localhost` when not specified
+- Omit absolute filesystem paths from HTTP error responses
+- Reject request paths containing NUL bytes or backslashes
+- Harden resolved paths to stay inside `contentBase` (including Windows path traversal via encoded backslashes)
+
+## [3.0.1] - 2026-01-01
+>>>>>>> upstream/master
 
 ### Fixed
 
@@ -191,7 +209,8 @@
 
 - Initial version
 
-[Unreleased]: https://github.com/thgh/rollup-plugin-serve/compare/v3.0.1...HEAD
+[Unreleased]: https://github.com/thgh/rollup-plugin-serve/compare/v3.0.2...HEAD
+[3.0.2]: https://github.com/thgh/rollup-plugin-serve/compare/v3.0.1...v3.0.2
 [3.0.1]: https://github.com/thgh/rollup-plugin-serve/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/thgh/rollup-plugin-serve/compare/v2.0.3...v3.0.0
 [2.0.3]: https://github.com/thgh/rollup-plugin-serve/compare/v2.0.2...v2.0.3

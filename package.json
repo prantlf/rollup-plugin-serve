@@ -16,7 +16,9 @@
     "fix": "prettier --write .",
     "lint": "biome lint",
     "prepare": "npm run fix && npm run build",
-    "test": "npm run lint && cd test && rollup -cw || cd .."
+    "test:unit": "node --test test/serve.test.js",
+    "test:manual": "cd test && rollup -cw || cd ..",
+    "test": "npm run lint && npm run test:unit && npm run test:manual"
   },
   "keywords": [
     "rollup",

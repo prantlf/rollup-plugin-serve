@@ -8,6 +8,7 @@ export default {
     'node:https',
     'node:http',
     'node:path',
+    'mime',
     'mime/lite',
     'mime/types/standard.js',
     'mime/types/other.js',
