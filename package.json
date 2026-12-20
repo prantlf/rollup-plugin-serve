@@ -58,7 +58,7 @@
     "@types/node": "^26.6.12",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
-    "rollup": "5"
+    "rollup": "^4.71.1"
   },
   "prettier": {
     "printWidth": 120,
